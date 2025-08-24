@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Zeynep</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #000000, #2c2c2c);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    h1 {
+      font-size: 3em;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+    }
+    p {
+      font-size: 1.5em;
+      margin: 20px 0;
+      min-height: 2em;
+    }
+    .hidden { display: none; }
+    button {
+      background: white;
+      color: black;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1.2em;
+      cursor: pointer;
+      border-radius: 8px;
+      margin: 5px;
+      transition: all 0.3s;
+    }
+    button:hover {
+      background: #444;
+      color: white;
+      transform: scale(1.05);
+    }
+    input {
+      padding: 8px;
+      border-radius: 6px;
+      border: none;
+      font-size: 1em;
+      margin: 5px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Şifre ekranı -->
+  <div id="passwordScreen">
+    <h1>Sedat'ın verdiği şifreyi gir</h1>
+    <input type="password" id="password" placeholder="Şifreyi yaz">
+    <button onclick="checkPassword()">Giriş yap</button>
+    <p id="error" style="color:red;"></p>
+  </div>
+
+  <!-- Asıl içerik -->
+  <div id="mainContent" class="hidden">
+    <h1 id="welcome"></h1>
+    <p id="message"></p>
+
+    <!-- Başlangıç butonu -->
+    <div id="mainBtn">
+      <button onclick="start()">Tıkla</button>
+    </div>
+
+    <!-- Seçenek butonları -->
+    <div id="choiceBtns" class="hidden">
+      <button onclick="yesChoice()">Evet</button>
+      <button onclick="noChoice()">Hayır</button>
+      <button onclick="baklavaChoice()">Lahmacun sevmem, baklava yiyek</button>
+    </div>
+
+    <!-- Ana sayfaya dönüş -->
+    <div>
+      <button onclick="goHome()">Ana sayfaya dön</button>
+    </div>
+  </div>
+
+  <script>
+    // Doğru şifre
+    const correctPassword = "zeyneplahmacunfalanfistan";
+
+    function checkPassword() {
+      const input = document.getElementById("password").value;
+      if (input === correctPassword) {
+        document.getElementById("passwordScreen").classList.add("hidden");
+        document.getElementById("mainContent").classList.remove("hidden");
+        document.getElementById("welcome").textContent = "Tamam, Zeynep’mişsin";
+      } else {
+        document.getElementById("error").textContent = "Yanlış şifre!";
+      }
+    }
+
+    let noIndex = 0;
+    const noMessages = [
+      "Emin misin?",
+      "Gerçekten emin misin?",
+      "Bak son şansın...",
+      "Düşün bir daha...",
+      "Bence evet de :)"
+    ];
+
+    function start() {
+      document.getElementById("message").textContent = "Lahmacun yiyek mi?";
+      document.getElementById("mainBtn").classList.add("hidden");
+      document.getElementById("choiceBtns").classList.remove("hidden");
+    }
+
+    function yesChoice() {
+      document.getElementById("message").textContent = "Yuppi!";
+      document.getElementById("choiceBtns").classList.add("hidden");
+    }
+
+    function baklavaChoice() {
+      document.getElementById("message").textContent = "Yuppi!";
+      document.getElementById("choiceBtns").classList.add("hidden");
+    }
+
+    function noChoice() {
+      document.getElementById("message").textContent = noMessages[noIndex % noMessages.length];
+      noIndex++;
+    }
+
+    function goHome() {
+      window.location.href = "./"; // ana sayfa
+    }
+  </script>
+</body>
+</html>
